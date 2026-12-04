@@ -1,5 +1,14 @@
 # BackupTrust Pro Changelog
 
+## 2.10 (31) — 2026-12-03 — Beta
+
+- **Keep Running** (Settings → General, on by default) reopens BackupTrust Pro within 5 minutes if it stops for any reason other than its own Quit button. Added after the app stopped unnoticed and missed about nine days of scheduled backups: launch at login only starts the app at login, so nothing reopened it. It stops after 3 reopens in 30 minutes, so an app that keeps crashing doesn't loop.
+- **Only one copy runs.** A second copy quits at launch, before any plan is scheduled.
+- **Launches and quits are logged** in App Diagnostics, with the reason for each quit. An unrecorded quit is reported at the next launch.
+- Version bumped from 2.9 to 2.10 so Munki-managed Macs pick up the update.
+
+Validation: both editions built; the universal DMG is Developer ID signed, Apple-notarized, stapled and Gatekeeper-accepted. See [2.10 release notes](RELEASE-NOTES-2.10.md).
+
 ## 2.7 (28) — 2026-11-09 — Beta
 
 - An hourly plan could silently stop running for a day or more. A plan woken from the destination-lock queue could lose the race for the lock and give up without a log line, and its timer was only re-armed when a run finished, so it never ran again until relaunch or wake. It now waits its turn again.

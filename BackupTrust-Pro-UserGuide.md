@@ -16,6 +16,15 @@ Open **Settings → Logs → App Diagnostics**. Every scheduled run writes a lin
 
 The **Next:** time in the menu bar is never earlier than now. A plan that is overdue shows about 15 seconds from now.
 
+## Keep Running
+
+Scheduled plans only run while BackupTrust Pro is open. **Settings → General → Keep running** (on by default, from 2.10) checks every 5 minutes and reopens the app if it stopped for any reason other than its own **Quit** button: a crash, a force quit, or an installer or another app closing it. macOS may list it under **System Settings → General → Login Items** as a background item and ask you to allow it.
+
+- **Quit** from the menu bar is treated as on purpose: Keep Running leaves the app closed until you open it again.
+- If the app stops three times within 30 minutes, Keep Running gives up until you open it by hand.
+- Only one copy runs at a time. A second copy quits as soon as it starts, so no plan runs twice.
+- Launches, quits (with the reason) and reopens are written to **App Diagnostics**. If the previous session ended without a quit being recorded, the next launch says so.
+
 ## Menu Bar Buttons
 
 **Refresh** and **Back Up All Now** are the two large buttons. Refresh re-checks the source and destination volumes immediately. Back Up All Now (`Cmd+B`, blue) starts every enabled plan and reads **Backing Up…** while any plan is running. A status line above them shows "Checking volumes…", "Volumes checked at <time>" or "Backing up N plans…". Settings (`Cmd+,`), Logs, Help, Updates and Quit (`Cmd+Q`) are the smaller links below.
