@@ -1,5 +1,14 @@
 # BackupTrust Pro Changelog
 
+## 2.11 (32) — 2026-12-06 — Beta
+
+- **SMB preparation notes clear themselves.** One SMB Connect mount timeout left "required paths are still unavailable" on every plan card for about 41 hours, while the plans kept backing up hourly. An automatic preparation that found the volume already mounted never touched the old note. Notes now show the time they were set and are removed once every required path is available again.
+- **Skipped scheduled runs notify.** The same outage skipped all scheduled runs for 3 h 20 min with no notification. From the second consecutive skip for a missing source, destination or saved access, one notification covers the whole outage, and another says when backups run again.
+- In-app Help and Settings → Notifications describe the new notices.
+- Version bumped from 2.10 to 2.11 so Munki-managed Macs pick up the update.
+
+Validation: 281 core tests, one skipped, zero failures; both editions built; the universal DMG is Developer ID signed, Apple-notarized, stapled and Gatekeeper-accepted. See [2.11 release notes](RELEASE-NOTES-2.11.md).
+
 ## 2.10 (31) — 2026-12-03 — Beta
 
 - **Keep Running** (Settings → General, on by default) reopens BackupTrust Pro within 5 minutes if it stops for any reason other than its own Quit button. Added after the app stopped unnoticed and missed about nine days of scheduled backups: launch at login only starts the app at login, so nothing reopened it. It stops after 3 reopens in 30 minutes, so an app that keeps crashing doesn't loop.

@@ -16,6 +16,8 @@ Open **Settings → Logs → App Diagnostics**. Every scheduled run writes a lin
 
 The **Next:** time in the menu bar is never earlier than now. A plan that is overdue shows about 15 seconds from now.
 
+Since 2.11, skipped runs also notify. When the second scheduled run in a row is skipped because the source, every destination, or saved access is missing, macOS shows one notification for the whole outage, with the time skipping began. When a run completes again, a second notification says backups are running again. Both follow the switches in **Settings → Notifications**. A run that finds nothing to copy stays silent, so its session log ending in `Run complete: 0 copied, 0 failed` is the proof it ran.
+
 ## Keep Running
 
 Scheduled plans only run while BackupTrust Pro is open. **Settings → General → Keep running** (on by default, from 2.10) checks every 5 minutes and reopens the app if it stopped for any reason other than its own **Quit** button: a crash, a force quit, or an installer or another app closing it. macOS may list it under **System Settings → General → Login Items** as a background item and ask you to allow it.
@@ -71,6 +73,8 @@ BackupTrust groups requirements by Mount Name, coalesces concurrent requests for
 For an eligible offline path, use **Mount with SMB Connect** or **Try Again** in the menu bar. **Cancel Mount** stops BackupTrust's bounded wait, but cannot recall a URL already delivered to SMB Connect. Logs record the Mount Name, UUID, elapsed time, and factual outcome.
 
 A timeout means BackupTrust did not observe the required filesystem path within the wait period. SMB Connect v1 has no refusal response, so do not interpret or report the timeout as a refusal. Review both apps' diagnostics.
+
+The preparation result stays on the plan card with the time it happened, and is removed automatically once every required path is available again. An orange notice on the card is therefore current: a backup that later reached the share clears it within about a minute.
 
 After preparation, a missing source still aborts. A plan with no reachable destination still aborts. If at least one destination is reachable, existing partial-destination behavior is preserved and unavailable destinations remain explicit in the UI and logs.
 
