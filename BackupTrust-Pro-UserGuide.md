@@ -18,6 +18,8 @@ The **Next:** time in the menu bar is never earlier than now. A plan that is ove
 
 Since 2.11, skipped runs also notify. When the second scheduled run in a row is skipped because the source, every destination, or saved access is missing, macOS shows one notification for the whole outage, with the time skipping began. When a run completes again, a second notification says backups are running again. Both follow the switches in **Settings → Notifications**. A run that finds nothing to copy stays silent, so its session log ending in `Run complete: 0 copied, 0 failed` is the proof it ran.
 
+None of this reaches you if macOS has BackupTrust Pro's notifications turned off. **Settings → Notifications** shows the permission at the top, with **Open Notification Settings…** and **Send Test Notification**, and each launch records it in App Diagnostics as `Notification permission: …`.
+
 ## Keep Running
 
 Scheduled plans only run while BackupTrust Pro is open. **Settings → General → Keep running** (on by default, from 2.10) checks every 5 minutes and reopens the app if it stopped for any reason other than its own **Quit** button: a crash, a force quit, or an installer or another app closing it. macOS may list it under **System Settings → General → Login Items** as a background item and ask you to allow it.

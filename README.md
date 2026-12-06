@@ -1,6 +1,6 @@
 # BackupTrust Pro
 
-BackupTrust Pro is the direct-access edition of BackupTrust for scheduled, incremental folder backup on macOS. The current beta is **2.11 (32)**.
+BackupTrust Pro is the direct-access edition of BackupTrust for scheduled, incremental folder backup on macOS. The current beta is **2.12 (33)**.
 
 > **Beta — for testing only.** BackupTrust Pro is not a commercial product and comes with no support and no warranty. Keep your own independent backup of all data before and while using it. You are responsible for your data.
 
@@ -8,7 +8,7 @@ It includes backup plans and schedules, verification, overflow routing, destinat
 
 BackupTrust Pro has its own bundle identifier, display name, update behavior, and operator guidance. It does not replace or alter the sandboxed BackupTrust Standard edition.
 
-Version 2.11 clears SMB preparation notes from plan cards once their folders are available again, shows when each note was set, and sends a notification when scheduled backups keep being skipped because a volume is missing, and again when they resume. Version 2.10 added Keep Running.
+Version 2.12 shows in Settings → Notifications whether macOS lets the app's notifications through, with a button to fix it and a test. Version 2.11 clears SMB preparation notes from plan cards once their folders are available again, shows when each note was set, and sends a notification when scheduled backups keep being skipped because a volume is missing, and again when they resume. Version 2.10 added Keep Running.
 
 Version 2.7 fixes hourly plans that could silently stop running when several plans share a destination, makes skipped scheduled runs log a reason and retry, stops the menu bar showing a "Next:" time in the past, and reorganizes the menu bar buttons around Refresh and Back Up All Now.
 

@@ -1,5 +1,13 @@
 # BackupTrust Pro Changelog
 
+## 2.12 (33) — 2026-12-06 — Beta
+
+- **Settings → Notifications shows whether macOS allows BackupTrust Pro's notifications**, with Open Notification Settings… and Send Test Notification. On the developer's Mac they were denied: every notification, including the 2.11 skipped-run notices, was dropped by macOS with nothing in the app to say so.
+- **Each launch logs the permission** in App Diagnostics.
+- Version bumped from 2.11 to 2.12 so Munki-managed Macs pick up the update.
+
+Validation: 286 core tests, one skipped, zero failures; both editions built; the universal DMG is Developer ID signed, Apple-notarized, stapled and Gatekeeper-accepted. See [2.12 release notes](RELEASE-NOTES-2.12.md).
+
 ## 2.11 (32) — 2026-12-06 — Beta
 
 - **SMB preparation notes clear themselves.** One SMB Connect mount timeout left "required paths are still unavailable" on every plan card for about 41 hours, while the plans kept backing up hourly. An automatic preparation that found the volume already mounted never touched the old note. Notes now show the time they were set and are removed once every required path is available again.
