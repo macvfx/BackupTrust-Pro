@@ -115,6 +115,12 @@ files keep their original dates. Existing files are skipped rather than replaced
 unless you ask, previous versions are excluded unless you ask, and a file that
 fails to decrypt is named while the rest still restore.
 
+A recovery key chosen for **Restore Files…** or **Test a Restore…** is remembered
+until BackupTrust quits, so restoring several folders asks for it once. It is held
+in memory only, never on disk or in the Keychain; **Forget Keys** in the restore
+sheet drops it sooner. The sheet also reopens with the last backup and restore
+folders.
+
 **Checking a backup opens** without restoring anything: Settings → Encryption →
 **Test a Restore…** decrypts a
 sample with the recovery key and names anything that fails, decrypting in memory so

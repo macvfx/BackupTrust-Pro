@@ -1,5 +1,14 @@
 # BackupTrust Pro Changelog
 
+## 2.13 (34) — 2026-12-12 — Beta
+
+- **A failed or cancelled copy no longer loses the previous copy.** Files are written under a hidden temporary name, checked, then swapped in over the old one, for plain and encrypted destinations, overflow and Version and Keep. Encrypted restore with Replace decrypts each file fully before replacing.
+- **The recovery key is remembered until BackupTrust quits**, in memory only, so restoring several folders asks once. The restore sheet also reopens with the last folders.
+- **Done is the restore sheet's default button** once a restore finishes, so Return no longer runs it again.
+- Version bumped from 2.12 to 2.13 so Munki-managed Macs pick up the update.
+
+Validation: 305 core tests, one skipped, zero failures; both editions built; the universal DMG is Developer ID signed, Apple-notarized, stapled and Gatekeeper-accepted. See [2.13 release notes](RELEASE-NOTES-2.13.md).
+
 ## 2.12 (33) — 2026-12-06 — Beta
 
 - **Settings → Notifications shows whether macOS allows BackupTrust Pro's notifications**, with Open Notification Settings… and Send Test Notification. On the developer's Mac they were denied: every notification, including the 2.11 skipped-run notices, was dropped by macOS with nothing in the app to say so.
