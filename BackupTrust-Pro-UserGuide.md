@@ -121,6 +121,11 @@ in memory only, never on disk or in the Keychain; **Forget Keys** in the restore
 sheet drops it sooner. The sheet also reopens with the last backup and restore
 folders.
 
+To get a lost or damaged file back where it was, restore into the original
+folder, with **Replace** ticked if a broken copy is there. If **Restore into** is
+the encrypted backup folder itself, the sheet warns: the restored files would sit
+unencrypted next to their encrypted copies until you delete them.
+
 **Checking a backup opens** without restoring anything: Settings → Encryption →
 **Test a Restore…** decrypts a
 sample with the recovery key and names anything that fails, decrypting in memory so

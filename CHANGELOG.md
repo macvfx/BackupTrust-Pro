@@ -1,5 +1,13 @@
 # BackupTrust Pro Changelog
 
+## 2.14 (35) — 2026-12-13 — Beta
+
+- **Restoring to an SMB share no longer fails with "not enough room".** Network shares report the free-space figure the restore asked for as zero; the restore now reads free space the same way a backup does.
+- **A warning when restoring into the encrypted backup itself**, because the restored files would sit unencrypted next to their encrypted copies. The restore is still allowed.
+- Version bumped from 2.13 to 2.14 so Munki-managed Macs pick up the update.
+
+Validation: 308 core tests, one skipped, zero failures; both editions built; the universal DMG is Developer ID signed, Apple-notarized, stapled and Gatekeeper-accepted. See [2.14 release notes](RELEASE-NOTES-2.14.md).
+
 ## 2.13 (34) — 2026-12-12 — Beta
 
 - **A failed or cancelled copy no longer loses the previous copy.** Files are written under a hidden temporary name, checked, then swapped in over the old one, for plain and encrypted destinations, overflow and Version and Keep. Encrypted restore with Replace decrypts each file fully before replacing.
