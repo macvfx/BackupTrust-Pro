@@ -1,6 +1,6 @@
 # BackupTrust Pro — User Guide
 
-Current testing release: **2.7 (28)**.
+Current testing release: **2.15 (39)**.
 
 BackupTrust Pro provides scheduled folder backups, filters, verification, overflow handling, destination locking, reconnect waiting, diagnostics, and logs. The sections below cover its direct-access, script, update, and proactive SMB preparation behavior.
 
@@ -32,6 +32,16 @@ Scheduled plans only run while BackupTrust Pro is open. **Settings → General �
 ## Menu Bar Buttons
 
 **Refresh** and **Back Up All Now** are the two large buttons. Refresh re-checks the source and destination volumes immediately. Back Up All Now (`Cmd+B`, blue) starts every enabled plan and reads **Backing Up…** while any plan is running. A status line above them shows "Checking volumes…", "Volumes checked at <time>" or "Backing up N plans…". Settings (`Cmd+,`), Logs, Help, Updates and Quit (`Cmd+Q`) are the smaller links below.
+
+## Cancelling a Backup
+
+**Cancel** on a plan card stops the run at any stage, including part way through a file, usually within a second or two, for scheduled and manual runs alike. The button shows **Stopping…** until the run has ended. The unfinished copy is removed, a file it was replacing is left as it was, and the remaining files are copied on the next run. A cancelled run skips mirror deletions and old-version cleanup.
+
+## Old Versions and File Dates
+
+With **Version and keep**, each run that replaces files saves the old copies in one folder under `_BackupVersions`, named for when the run started. The **Retention** limit counts those runs, not versions of each file. Cleanup never removes the old copies the run has just saved.
+
+Copied files keep the original modification date. The dates are checked at the end of each run, and any a server will not keep are listed in the session log. Files copied to a network share before 2.15 may show the time of the copy until they are copied again.
 
 ## Refresh Paths and LucidLink Troubleshooting
 

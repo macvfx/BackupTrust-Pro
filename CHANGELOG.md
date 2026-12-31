@@ -1,5 +1,13 @@
 # BackupTrust Pro Changelog
 
+## 2.15 (39) — 2026-12-30 — Beta
+
+- **Cancel stops a run at any stage**, including part way through a file, and now works for scheduled runs. The unfinished copy is removed and a file it was replacing is left as it was.
+- **Old versions are no longer deleted too soon.** Each run saves its old copies in one folder, and the Retention limit counts runs that replaced files.
+- **Files copied to a network share keep their original modification date.** Files copied by earlier versions keep the date they have until copied again.
+
+Validation: 343 core tests, six skipped, zero failures; all five storage checks passed on an SMB NAS; both editions built; the universal DMG is Developer ID signed, Apple-notarized, stapled and Gatekeeper-accepted. See [2.15 release notes](RELEASE-NOTES-2.15.md).
+
 ## 2.14 (35) — 2026-12-13 — Beta
 
 - **Restoring to an SMB share no longer fails with "not enough room".** Network shares report the free-space figure the restore asked for as zero; the restore now reads free space the same way a backup does.
